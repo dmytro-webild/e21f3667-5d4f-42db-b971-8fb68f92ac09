@@ -1,6 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { ShoppingBag } from "lucide-react";
+import { useCart } from "@/context/CartContext";
 
 type Button = { text: string; href: string };
 
@@ -16,6 +18,7 @@ export default function NavbarHairlineRing({
   button = { text: "Shop the glow", href: "#pricing" },
 }: NavbarHairlineRingProps) {
   const reduce = useReducedMotion();
+  const { totalCount, openCart } = useCart();
 
   return (
     <motion.div
@@ -46,17 +49,33 @@ export default function NavbarHairlineRing({
 
           <div className="hidden md:flex items-center gap-6 text-sm font-medium text-foreground/80">
             <a href="#parts" className="hover:text-accent transition-colors">Our Lights</a>
+            <a href="#products" className="hover:text-accent transition-colors">Gallery</a>
             <a href="#pricing" className="hover:text-accent transition-colors">Buy 3 Get 1 Free</a>
-            <a href="#profile" className="hover:text-accent transition-colors">Gallery</a>
             <a href="#testimonials" className="hover:text-accent transition-colors">Reviews</a>
             <a href="#faq" className="hover:text-accent transition-colors">FAQ</a>
           </div>
 
-          {button && (
-            <a href={button.href} className="btn-primary">
-              <span className="btn-label">{button.text}</span>
-            </a>
-          )}
+          <div className="flex items-center gap-3">
+            {/* Cart Trigger Button */}
+            <button
+              onClick={openCart}
+              className="relative p-2.5 rounded-full border border-border hover:border-accent/50 bg-background/50 hover:bg-card text-foreground transition-all flex items-center justify-center group"
+              aria-label={`Open shopping cart with ${totalCount} items`}
+            >
+              <ShoppingBag className="size-5 text-accent group-hover:scale-110 transition-transform" />
+              {totalCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 size-5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center shadow-md animate-in zoom-in">
+                  {totalCount}
+                </span>
+              )}
+            </button>
+
+            {button && (
+              <a href={button.href} className="btn-primary hidden sm:inline-flex">
+                <span className="btn-label">{button.text}</span>
+              </a>
+            )}
+          </div>
         </div>
       </nav>
     </motion.div>
