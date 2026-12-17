@@ -3,6 +3,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
+import { useCart } from "@/context/CartContext";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -12,7 +13,8 @@ type Plan = {
   period?: string;
   description?: string;
   features?: string[];
-  button?: { text: string; href: string };
+  variantId?: string;
+  button?: { text: string; href?: string; variantId?: string };
 };
 
 type PricingAxisColumnsProps = {
@@ -50,6 +52,7 @@ const PricingAxisColumns = ({
   const isModel = media === "model";
   const reduce = useReducedMotion();
   const kit = useKitMotion();
+  const { addToCart } = useCart();
   const plans = items;
   const half = Math.ceil(plans.length / 2);
 
@@ -164,13 +167,25 @@ const PricingAxisColumns = ({
                   </ul>
                 )}
                 {plan.button && (
-                  <a
-                    href={plan.button.href}
-                    target="_self"
-                    className="btn-primary mt-[clamp(1.25rem,1.8vw,1.75rem)] inline-flex justify-center text-center"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const vId = plan.variantId || plan.button?.variantId;
+                      const priceVal = parseFloat(plan.price.replace(/[^0-9.]/g, "")) || 19;
+                      addToCart({
+                        productId: "night-light",
+                        variantId: vId || undefined,
+                        name: `Motion Sensor Night Light (${plan.name})`,
+                        optionLabel: plan.name,
+                        price: priceVal,
+                        priceDisplay: plan.price,
+                        imageSrc: "https://nightnest-2837.myshopify.com/cdn/shop/t/15/assets/nn-models--night-light-walnut.webp?_wi=2",
+                      });
+                    }}
+                    className="btn-primary mt-[clamp(1.25rem,1.8vw,1.75rem)] inline-flex justify-center text-center cursor-pointer"
                   >
                     <span className="btn-label">{plan.button.text}</span>
-                  </a>
+                  </button>
                 )}
               </motion.div>
             );

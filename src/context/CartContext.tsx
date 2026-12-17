@@ -2,8 +2,9 @@
 import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from "react";
 
 export type CartItem = {
-  id: string; // unique composite key: productId + optionLabel + color
+  id: string; // unique composite key: productId + variantId/optionLabel + color
   productId: string;
+  variantId?: string;
   name: string;
   optionLabel?: string;
   color?: string;
@@ -15,6 +16,7 @@ export type CartItem = {
 
 type AddToCartPayload = {
   productId: string;
+  variantId?: string;
   name: string;
   optionLabel?: string;
   color?: string;
@@ -70,7 +72,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const toggleCart = () => setIsOpen((prev) => !prev);
 
   const addToCart = (payload: AddToCartPayload) => {
-    const compositeId = `${payload.productId}-${payload.optionLabel || "default"}-${payload.color || "default"}`;
+    const compositeId = payload.variantId
+      ? `${payload.productId}-${payload.variantId}`
+      : `${payload.productId}-${payload.optionLabel || "default"}-${payload.color || "default"}`;
     setItems((prev) => {
       const existingIndex = prev.findIndex((item) => item.id === compositeId);
       if (existingIndex > -1) {
@@ -86,6 +90,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           {
             id: compositeId,
             productId: payload.productId,
+            variantId: payload.variantId,
             name: payload.name,
             optionLabel: payload.optionLabel,
             color: payload.color,

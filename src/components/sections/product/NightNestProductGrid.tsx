@@ -1,17 +1,23 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, ShoppingBag } from "lucide-react";
 import Media from "@/components/kit/Media";
+import { useCart } from "@/context/CartContext";
 import {
   SHOPIFY_PRODUCTS,
-  getShopifyCheckoutUrl,
   type ShopifyProduct,
 } from "@/utils/shopify";
 
 const EASE = [0.215, 0.61, 0.355, 1] as const;
 
+function parsePrice(priceStr: string): number {
+  const match = priceStr.match(/[\d.]+/);
+  return match ? parseFloat(match[0]) : 19;
+}
+
 export default function NightNestProductGrid() {
   const reduce = useReducedMotion();
+  const { addToCart } = useCart();
 
   // State for selected pack size index per product
   const [selectedPack, setSelectedPack] = useState<Record<string, number>>({
@@ -71,8 +77,6 @@ export default function NightNestProductGrid() {
               ? activePackOption.price
               : product.priceDisplay;
             const activeColorName = selectedColor[product.id] || product.colorOptions?.[0]?.name;
-            const activeVariantId = getActiveVariantId(product);
-            const checkoutUrl = activeVariantId ? getShopifyCheckoutUrl(activeVariantId, 1) : "#";
 
             return (
               <motion.div
@@ -206,13 +210,32 @@ export default function NightNestProductGrid() {
                       <span className="btn-label">Coming soon</span>
                     </button>
                   ) : (
-                    <a
-                      href={checkoutUrl}
-                      target="_self"
-                      className="btn-primary w-full justify-center text-center"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const activePackIdx = selectedPack[product.id] ?? 0;
+                        const activePackOption = product.packOptions?.[activePackIdx];
+                        const activeColorName = selectedColor[product.id] || product.colorOptions?.[0]?.name;
+                        const activeVariantId = getActiveVariantId(product);
+                        const priceStr = activePackOption ? activePackOption.price : product.priceDisplay;
+                        const priceVal = parsePrice(priceStr);
+
+                        addToCart({
+                          productId: product.id,
+                          variantId: activeVariantId || undefined,
+                          name: product.name,
+                          optionLabel: activePackOption?.label,
+                          color: activeColorName,
+                          price: priceVal,
+                          priceDisplay: priceStr,
+                          imageSrc: product.imageSrc,
+                        });
+                      }}
+                      className="btn-primary w-full justify-center text-center cursor-pointer flex items-center gap-2"
                     >
+                      <ShoppingBag className="size-4" />
                       <span className="btn-label">Add to cart • {currentPrice}</span>
-                    </a>
+                    </button>
                   )}
 
                   <a

@@ -211,12 +211,15 @@ function useExternalLinksNewTab() {
   }, [])
 }
 
+import { CartProvider } from './context/CartContext'
+
 function App() {
   useWebildSelectionBridge()
   useExternalLinksNewTab()
   useRenderProbe()
   return (
-    <ReactLenis root options={{ naiveDimensions: true }}>
+    <CartProvider>
+      <ReactLenis root options={{ naiveDimensions: true }}>
       <RenderErrorBoundary>
         <Suspense
           fallback={
@@ -238,6 +241,7 @@ function App() {
         </Suspense>
       </RenderErrorBoundary>
     </ReactLenis>
+    </CartProvider>
   )
 }
 

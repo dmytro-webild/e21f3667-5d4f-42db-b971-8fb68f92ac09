@@ -2,7 +2,8 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { ShoppingBag } from "lucide-react";
-import { SHOPIFY_CART_PAGE, SHOPIFY_SHOP_ALL } from "@/utils/shopify";
+import { SHOPIFY_SHOP_ALL } from "@/utils/shopify";
+import { useCart } from "@/context/CartContext";
 
 type Button = { text: string; href: string };
 
@@ -18,6 +19,7 @@ export default function NavbarHairlineRing({
   button = { text: "Shop the glow", href: SHOPIFY_SHOP_ALL },
 }: NavbarHairlineRingProps) {
   const reduce = useReducedMotion();
+  const { openCart, totalCount } = useCart();
 
   return (
     <motion.div
@@ -55,15 +57,20 @@ export default function NavbarHairlineRing({
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Cart Button linking directly to Shopify Cart */}
-            <a
-              href={SHOPIFY_CART_PAGE}
-              target="_self"
-              className="relative p-2.5 rounded-full border border-border hover:border-accent/50 bg-background/50 hover:bg-card text-foreground transition-all flex items-center justify-center group"
-              aria-label="View Shopify Cart"
+            {/* Cart Button opening persistent basket drawer */}
+            <button
+              type="button"
+              onClick={openCart}
+              className="relative p-2.5 rounded-full border border-border hover:border-accent/50 bg-background/50 hover:bg-card text-foreground transition-all flex items-center justify-center group cursor-pointer"
+              aria-label="View Shopping Basket"
             >
               <ShoppingBag className="size-5 text-accent group-hover:scale-110 transition-transform" />
-            </a>
+              {totalCount > 0 && (
+                <span className="absolute -top-1 -right-1 size-5 rounded-full bg-primary text-primary-foreground font-bold text-[10px] flex items-center justify-center shadow-md animate-pulse">
+                  {totalCount}
+                </span>
+              )}
+            </button>
 
             {button && (
               <a href={button.href} className="btn-primary hidden sm:inline-flex">

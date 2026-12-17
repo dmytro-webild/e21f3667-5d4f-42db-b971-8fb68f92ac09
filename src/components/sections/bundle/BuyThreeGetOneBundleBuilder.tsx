@@ -2,9 +2,10 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Sparkles, CheckCircle2, ShoppingCart, ArrowRight } from "lucide-react";
 import Media from "@/components/kit/Media";
-import { getShopifyBundleCheckoutUrl } from "@/utils/shopify";
+import { useCart } from "@/context/CartContext";
 
 type BundleItem = {
+  productId?: string;
   name: string;
   variantId: string;
   price: string;
@@ -14,6 +15,7 @@ type BundleItem = {
 
 const BUNDLE_CHOICES: BundleItem[] = [
   {
+    productId: "snapsip",
     name: "SnapSip Wine Glass (Black)",
     variantId: "68781394231540",
     price: "$29.99",
@@ -21,6 +23,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "Black",
   },
   {
+    productId: "snapsip",
     name: "SnapSip Wine Glass (Pink)",
     variantId: "68781394329844",
     price: "$29.99",
@@ -28,6 +31,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "Pink",
   },
   {
+    productId: "snapsip",
     name: "SnapSip Wine Glass (Matte Brown)",
     variantId: "68781394264308",
     price: "$29.99",
@@ -35,6 +39,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "Matte Brown",
   },
   {
+    productId: "snapsip",
     name: "SnapSip Wine Glass (Green)",
     variantId: "68781394297076",
     price: "$29.99",
@@ -42,6 +47,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "Green",
   },
   {
+    productId: "snapsip",
     name: "SnapSip Wine Glass (Purple)",
     variantId: "68781394362612",
     price: "$29.99",
@@ -49,6 +55,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "Purple",
   },
   {
+    productId: "warmpod",
     name: "WarmPod Hand Warmer (Pink)",
     variantId: "68513330528500",
     price: "$34.99",
@@ -56,6 +63,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "Pink",
   },
   {
+    productId: "warmpod",
     name: "WarmPod Hand Warmer (Black)",
     variantId: "68513330462964",
     price: "$34.99",
@@ -63,6 +71,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "Black",
   },
   {
+    productId: "warmpod",
     name: "WarmPod Hand Warmer (White)",
     variantId: "68513330495732",
     price: "$34.99",
@@ -70,6 +79,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "White",
   },
   {
+    productId: "wall-spotlight",
     name: "Magnetic Wall Spotlight (1 Light)",
     variantId: "68542723555572",
     price: "$29.99",
@@ -77,6 +87,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "1 Light",
   },
   {
+    productId: "wall-spotlight",
     name: "Magnetic Wall Spotlight (2-Pack)",
     variantId: "68542723588340",
     price: "$49.99",
@@ -84,6 +95,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "2-Pack",
   },
   {
+    productId: "wall-spotlight",
     name: "Magnetic Wall Spotlight (3-Pack)",
     variantId: "",
     price: "$69.99",
@@ -91,6 +103,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "3-Pack",
   },
   {
+    productId: "wall-spotlight",
     name: "Magnetic Wall Spotlight (4-Pack)",
     variantId: "",
     price: "$84.99",
@@ -98,6 +111,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "4-Pack",
   },
   {
+    productId: "night-light",
     name: "Motion Sensor Night Light (1 Light)",
     variantId: "68469503820020",
     price: "$19.00",
@@ -105,6 +119,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "1 Light",
   },
   {
+    productId: "night-light",
     name: "Motion Sensor Night Light (2-Pack)",
     variantId: "",
     price: "$34.00",
@@ -112,6 +127,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "2-Pack",
   },
   {
+    productId: "night-light",
     name: "Motion Sensor Night Light (3-Pack)",
     variantId: "68469503885556",
     price: "$46.00",
@@ -119,6 +135,7 @@ const BUNDLE_CHOICES: BundleItem[] = [
     optionLabel: "3-Pack",
   },
   {
+    productId: "night-light",
     name: "Motion Sensor Night Light (4 Lights)",
     variantId: "68469503918324",
     price: "$57.00",
@@ -139,6 +156,7 @@ const EASE = [0.215, 0.61, 0.355, 1] as const;
 export default function BuyThreeGetOneBundleBuilder() {
   const reduce = useReducedMotion();
   const [slots, setSlots] = useState<BundleItem[]>(DEFAULT_SLOTS);
+  const { addToCart } = useCart();
 
   const handleSelectChoice = (slotIdx: number, choice: BundleItem) => {
     setSlots((prev) => {
@@ -148,12 +166,20 @@ export default function BuyThreeGetOneBundleBuilder() {
     });
   };
 
-  const bundleItemsParam = slots.map((item) => ({
-    variantId: item.variantId,
-    quantity: 1,
-  }));
-
-  const bundleCheckoutUrl = getShopifyBundleCheckoutUrl(bundleItemsParam);
+  const handleAddBundleToCart = () => {
+    slots.forEach((item) => {
+      const priceVal = parseFloat(item.price.replace(/[^0-9.]/g, "")) || 29.99;
+      addToCart({
+        productId: item.productId || "bundle-item",
+        variantId: item.variantId || undefined,
+        name: item.name,
+        optionLabel: item.optionLabel,
+        price: priceVal,
+        priceDisplay: item.price,
+        imageSrc: item.imageSrc,
+      });
+    });
+  };
 
   return (
     <section id="bundle" className="py-[var(--section-space)] bg-background text-foreground relative overflow-hidden border-y border-border/60">
@@ -257,14 +283,14 @@ export default function BuyThreeGetOneBundleBuilder() {
             </div>
           </div>
 
-          <a
-            href={bundleCheckoutUrl}
-            target="_self"
-            className="btn-primary px-8 py-3.5 text-base flex items-center gap-2 w-full md:w-auto justify-center text-center shadow-xl hover:scale-[1.02] transition-transform"
+          <button
+            type="button"
+            onClick={handleAddBundleToCart}
+            className="btn-primary px-8 py-3.5 text-base flex items-center gap-2 w-full md:w-auto justify-center text-center shadow-xl hover:scale-[1.02] transition-transform cursor-pointer"
           >
-            <span className="btn-label font-bold tracking-wide">Checkout my bundle</span>
+            <span className="btn-label font-bold tracking-wide">Add bundle to basket</span>
             <ArrowRight className="size-5" />
-          </a>
+          </button>
         </div>
       </div>
     </section>

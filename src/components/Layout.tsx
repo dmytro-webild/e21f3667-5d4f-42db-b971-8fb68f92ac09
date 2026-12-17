@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarHairlineRing from "@/components/navbars/NavbarHairlineRing";
 import FooterWordmark from "@/components/sections/footer/FooterWordmark";
+import CartDrawer from "@/components/cart/CartDrawer";
 import { SHOPIFY_SHOP_ALL, SHOPIFY_CART_PAGE } from "@/utils/shopify";
 
 export default function Layout() {
@@ -18,6 +19,7 @@ export default function Layout() {
       <main className="flex-grow pt-[5.5rem]" data-button="solid" data-card="deep" data-pattern="none">
         <Outlet />
       </main>
+      <CartDrawer />
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterWordmark
           title="NIGHT NEST"
