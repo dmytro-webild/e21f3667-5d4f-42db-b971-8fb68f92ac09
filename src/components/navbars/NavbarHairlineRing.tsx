@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { ShoppingBag } from "lucide-react";
-import { useCart } from "@/context/CartContext";
+import { SHOPIFY_CART_PAGE, SHOPIFY_SHOP_ALL } from "@/utils/shopify";
 
 type Button = { text: string; href: string };
 
@@ -15,10 +15,9 @@ type NavbarHairlineRingProps = {
 const EASE = [0.19, 1, 0.22, 1] as const;
 
 export default function NavbarHairlineRing({
-  button = { text: "Shop the glow", href: "#pricing" },
+  button = { text: "Shop the glow", href: SHOPIFY_SHOP_ALL },
 }: NavbarHairlineRingProps) {
   const reduce = useReducedMotion();
-  const { totalCount, openCart } = useCart();
 
   return (
     <motion.div
@@ -49,26 +48,22 @@ export default function NavbarHairlineRing({
 
           <div className="hidden md:flex items-center gap-6 text-sm font-medium text-foreground/80">
             <a href="#parts" className="hover:text-accent transition-colors">Our Lights</a>
-            <a href="#products" className="hover:text-accent transition-colors">Gallery</a>
-            <a href="#pricing" className="hover:text-accent transition-colors">Buy 3 Get 1 Free</a>
+            <a href="#products" className="hover:text-accent transition-colors">Products</a>
+            <a href="#bundle" className="hover:text-accent transition-colors">Buy 3 Get 1 Bundle</a>
             <a href="#testimonials" className="hover:text-accent transition-colors">Reviews</a>
             <a href="#faq" className="hover:text-accent transition-colors">FAQ</a>
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Cart Trigger Button */}
-            <button
-              onClick={openCart}
+            {/* Cart Button linking directly to Shopify Cart */}
+            <a
+              href={SHOPIFY_CART_PAGE}
+              target="_self"
               className="relative p-2.5 rounded-full border border-border hover:border-accent/50 bg-background/50 hover:bg-card text-foreground transition-all flex items-center justify-center group"
-              aria-label={`Open shopping cart with ${totalCount} items`}
+              aria-label="View Shopify Cart"
             >
               <ShoppingBag className="size-5 text-accent group-hover:scale-110 transition-transform" />
-              {totalCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 size-5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center shadow-md animate-in zoom-in">
-                  {totalCount}
-                </span>
-              )}
-            </button>
+            </a>
 
             {button && (
               <a href={button.href} className="btn-primary hidden sm:inline-flex">

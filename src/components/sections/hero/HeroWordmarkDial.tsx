@@ -5,6 +5,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
 import WatchProductPhoto from "@/components/kit/WatchProductPhoto";
+import { SHOPIFY_SHOP_ALL } from "@/utils/shopify";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -167,15 +168,32 @@ const HeroWordmarkDial = ({
         initial={reduce ? false : { opacity: 0 }}
         animate={show({ opacity: 1 })}
         transition={{ duration: 1, ease: "linear", delay: d + 0.8 }}
-        className="absolute bottom-[1.25rem] left-[var(--gutter)] z-30 flex flex-col lg:bottom-[2rem] lg:flex-row lg:items-end lg:gap-[8.5vw]"
+        className="absolute bottom-[1.25rem] left-[var(--gutter)] right-[var(--gutter)] z-30 flex flex-col gap-4 lg:bottom-[2rem] lg:flex-row lg:items-end lg:justify-between"
       >
-        <div className="text-[length:clamp(var(--text-label),0.8333vw,var(--text-small))] leading-[1.3]">
-          <p className="text-foreground/40">{colorLabel}</p>
-          <p className="whitespace-nowrap">{items[0]?.name}</p>
+        <div className="flex flex-col lg:flex-row lg:items-end lg:gap-[8.5vw]">
+          <div className="text-[length:clamp(var(--text-label),0.8333vw,var(--text-small))] leading-[1.3]">
+            <p className="text-foreground/40">{colorLabel}</p>
+            <p className="whitespace-nowrap">{items[0]?.name}</p>
+          </div>
+          <div className="mt-[0.875rem] whitespace-nowrap text-[length:max(2.5rem,4.1667vw)] uppercase leading-[0.8] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] lg:mt-0">
+            <p className="text-foreground/40">{modelLabel}</p>
+            <p>{model}</p>
+          </div>
         </div>
-        <div className="mt-[0.875rem] whitespace-nowrap text-[length:max(2.5rem,4.1667vw)] uppercase leading-[0.8] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] lg:mt-0">
-          <p className="text-foreground/40">{modelLabel}</p>
-          <p>{model}</p>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={SHOPIFY_SHOP_ALL}
+            className="btn-primary"
+          >
+            <span className="btn-label">Shop the glow</span>
+          </a>
+          <a
+            href="#bundle"
+            className="btn-secondary"
+          >
+            <span className="btn-label">Build your Buy 3 Get 1 bundle</span>
+          </a>
         </div>
       </motion.div>
     </section>

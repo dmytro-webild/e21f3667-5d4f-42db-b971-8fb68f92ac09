@@ -3,7 +3,6 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
-import { useCart } from "@/context/CartContext";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -42,11 +41,7 @@ const PricingAxisColumns = ({
   script,
   ghost,
   description = "Three ways to own it. Every edition ships with free delivery and personal care.",
-  items = [
-    { name: "Essential", price: "€1,200", features: ["Standard finish", "Two year warranty", "Free delivery"], button: { text: "Choose Essential", href: "#contact" } },
-    { name: "Signature", price: "€2,400", features: ["Four finishes", "Five year warranty", "Personal fitting", "Engraving"], button: { text: "Choose Signature", href: "#contact" } },
-    { name: "Atelier", price: "€4,800", features: ["Custom materials", "Lifetime care", "Studio visit"], button: { text: "Book a visit", href: "#contact" } },
-  ],
+  items = [],
   model,
   media = "model",
   ariaLabel,
@@ -55,22 +50,9 @@ const PricingAxisColumns = ({
   const isModel = media === "model";
   const reduce = useReducedMotion();
   const kit = useKitMotion();
-  const { addToCart } = useCart();
   const plans = items;
   const half = Math.ceil(plans.length / 2);
 
-  const handlePlanClick = (plan: Plan) => {
-    const rawPrice = parseFloat(plan.price.replace(/[^0-9.]/g, "")) || 19;
-    addToCart({
-      productId: "night-light",
-      name: `Motion Sensor Night Light (${plan.name})`,
-      optionLabel: plan.name,
-      color: "Dark Walnut",
-      price: rawPrice,
-      priceDisplay: plan.price,
-      imageSrc: "https://nightnest-2837.myshopify.com/cdn/shop/t/15/assets/nn-models--night-light-walnut.webp?_wi=1",
-    });
-  };
   const fade = (delay: number) => ({
     initial: reduce ? false : { opacity: 0 },
     whileInView: { opacity: 1 },
@@ -182,12 +164,13 @@ const PricingAxisColumns = ({
                   </ul>
                 )}
                 {plan.button && (
-                  <button
-                    onClick={() => handlePlanClick(plan)}
-                    className="btn-link mt-[clamp(1.25rem,1.8vw,1.75rem)] cursor-pointer text-left"
+                  <a
+                    href={plan.button.href}
+                    target="_self"
+                    className="btn-primary mt-[clamp(1.25rem,1.8vw,1.75rem)] inline-flex justify-center text-center"
                   >
-                    <p className="btn-label">{plan.button.text}</p>
-                  </button>
+                    <span className="btn-label">{plan.button.text}</span>
+                  </a>
                 )}
               </motion.div>
             );
