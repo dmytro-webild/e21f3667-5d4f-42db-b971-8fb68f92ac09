@@ -24,7 +24,7 @@ const NIGHTNEST_PRODUCTS: Product[] = [
     description: "Wood + frosted glow tube, Light Oak or Dark Walnut. Turns on when you walk by, sticks on with a magnet (no drilling), lifts off to use as a flashlight, USB rechargeable.",
     priceDisplay: "from $19",
     isBestSeller: true,
-    imageSrc: "https://nightnest-2837.myshopify.com/cdn/shop/t/15/assets/nn-models--night-light-walnut.webp",
+    imageSrc: "https://nightnest-2837.myshopify.com/cdn/shop/t/15/assets/nn-models--night-light-walnut.webp?_wi=2",
     colors: ["Dark Walnut", "Light Oak"],
     options: [
       { label: "1 Light", price: "$19" },
