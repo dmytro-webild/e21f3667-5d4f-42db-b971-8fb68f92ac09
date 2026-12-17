@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import Media from "@/components/kit/Media";
+import { useCart } from "@/context/CartContext";
 
 type Product = {
   id: string;
@@ -86,10 +87,37 @@ const EASE = [0.215, 0.61, 0.355, 1] as const;
 
 export default function NightNestProductGrid() {
   const reduce = useReducedMotion();
+  const { addToCart } = useCart();
+
   const [selectedPack, setSelectedPack] = useState<Record<string, number>>({
     "night-light": 0,
     "wall-spotlight": 0,
   });
+
+  const [selectedColor, setSelectedColor] = useState<Record<string, string>>({
+    "night-light": "Dark Walnut",
+    "warmpod": "Black",
+    "snapsip": "Black",
+    "crystal-lamp": "Classic Clear",
+  });
+
+  const handleAddToCart = (product: Product) => {
+    const activePackIdx = selectedPack[product.id] ?? 0;
+    const option = product.options?.[activePackIdx];
+    const priceStr = option?.price ?? product.priceDisplay;
+    const rawPrice = parseFloat(priceStr.replace(/[^0-9.]/g, "")) || 0;
+    const color = selectedColor[product.id] || product.colors?.[0];
+
+    addToCart({
+      productId: product.id,
+      name: product.name,
+      optionLabel: option?.label,
+      color,
+      price: rawPrice,
+      priceDisplay: priceStr,
+      imageSrc: product.imageSrc,
+    });
+  };
 
   return (
     <section id="products" className="py-[var(--section-space)] bg-background text-foreground relative overflow-hidden">
@@ -115,6 +143,7 @@ export default function NightNestProductGrid() {
             const currentPrice = product.options
               ? product.options[activePackIdx]?.price
               : product.priceDisplay;
+            const currentColor = selectedColor[product.id] || product.colors?.[0];
 
             return (
               <motion.div
@@ -199,12 +228,22 @@ export default function NightNestProductGrid() {
                     <div className="mb-4 flex items-center gap-1.5 flex-wrap">
                       <span className="text-[11px] text-foreground/50 mr-1">Colors:</span>
                       {product.colors.map((c) => (
-                        <span
+                        <button
                           key={c}
-                          className="px-2 py-0.5 text-[10px] rounded-[var(--radius-sm)] bg-background text-foreground/80 border border-border"
+                          onClick={() =>
+                            setSelectedColor((prev) => ({
+                              ...prev,
+                              [product.id]: c,
+                            }))
+                          }
+                          className={`px-2.5 py-1 text-[10px] rounded-[var(--radius-sm)] border transition-all ${
+                            currentColor === c
+                              ? "bg-accent/20 border-accent text-accent font-semibold"
+                              : "bg-background text-foreground/80 border-border hover:border-accent/40"
+                          }`}
                         >
                           {c}
-                        </span>
+                        </button>
                       ))}
                     </div>
                   )}
@@ -218,12 +257,12 @@ export default function NightNestProductGrid() {
                       <span className="btn-label">Coming Soon</span>
                     </button>
                   ) : (
-                    <a
-                      href="#pricing"
+                    <button
+                      onClick={() => handleAddToCart(product)}
                       className="btn-primary w-full justify-center mt-2"
                     >
                       <span className="btn-label">Add to cart • {currentPrice}</span>
-                    </a>
+                    </button>
                   )}
                 </div>
               </motion.div>
