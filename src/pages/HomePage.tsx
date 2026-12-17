@@ -123,6 +123,7 @@ export default function HomePage() {
             {
               name: "1 Light Pack",
               price: "$19",
+              variantId: "68469503820020",
               description: "Perfect intro to cozy warm light.",
               features: [
                 "1x Motion Sensor Night Light",
@@ -138,6 +139,7 @@ export default function HomePage() {
             {
               name: "2-Pack Set",
               price: "$34",
+              variantId: "",
               description: "Cozy ambient light for two rooms.",
               features: [
                 "2x Motion Sensor Night Lights",
@@ -153,6 +155,7 @@ export default function HomePage() {
             {
               name: "Buy 3 Get 1 FREE (4-Pack)",
               price: "$57",
+              variantId: "68469503918324",
               description: "Our most popular cozy bundle deal.",
               features: [
                 "4x Motion Sensor Night Lights",
