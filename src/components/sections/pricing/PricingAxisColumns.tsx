@@ -68,7 +68,7 @@ const PricingAxisColumns = ({
       color: "Dark Walnut",
       price: rawPrice,
       priceDisplay: plan.price,
-      imageSrc: "https://nightnest-2837.myshopify.com/cdn/shop/t/15/assets/nn-models--night-light-walnut.webp",
+      imageSrc: "https://nightnest-2837.myshopify.com/cdn/shop/t/15/assets/nn-models--night-light-walnut.webp?_wi=1",
     });
   };
   const fade = (delay: number) => ({
