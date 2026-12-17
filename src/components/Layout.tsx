@@ -10,16 +10,16 @@ export default function Layout() {
           brand="NightNest"
           button={{
             text: "Shop the glow",
-            href: "#parts"
+            href: "#pricing"
           }}
         />
       </header>
-      <main className="flex-grow" data-button="solid" data-card="deep" data-pattern="none">
+      <main className="flex-grow pt-[5.5rem]" data-button="solid" data-card="deep" data-pattern="none">
         <Outlet />
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterWordmark
-          title="NightNest"
+          title="NIGHT NEST"
           media="image"
           fit
           columns={[
@@ -27,21 +27,21 @@ export default function Layout() {
               title: "Shop",
               links: [
                 {
-                  text: "Glowing Lights",
+                  text: "All Products",
+                  href: "#products-grid"
+                },
+                {
+                  text: "Motion Night Light",
                   href: "#parts"
                 },
                 {
-                  text: "Build a Bundle",
+                  text: "Buy 3 Get 1 Bundle",
                   href: "#pricing"
-                },
-                {
-                  text: "Cozy Gifts",
-                  href: "#profile"
                 }
               ]
             },
             {
-              title: "Help",
+              title: "Help & Info",
               links: [
                 {
                   text: "Customer Reviews",
@@ -62,22 +62,22 @@ export default function Layout() {
               links: [
                 {
                   text: "TikTok",
-                  href: "#"
+                  href: "https://tiktok.com"
                 },
                 {
                   text: "Instagram",
-                  href: "#"
+                  href: "https://instagram.com"
                 },
                 {
                   text: "Facebook",
-                  href: "#"
+                  href: "https://facebook.com"
                 }
               ]
             }
           ]}
           bottomLinks={[
             {
-              text: "© 2026 NightNest Inc.",
+              text: "© 2026 NightNest Inc. All rights reserved.",
               href: "#hero"
             },
             {

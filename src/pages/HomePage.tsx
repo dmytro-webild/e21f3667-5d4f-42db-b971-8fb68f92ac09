@@ -5,88 +5,94 @@ import GallerySinglePart from "@/components/sections/gallery/GallerySinglePart";
 import TestimonialAxisCounter from "@/components/sections/testimonial/TestimonialAxisCounter";
 import FaqTrackedRows from "@/components/sections/faq/FaqTrackedRows";
 import ContactAnchorDetails from "@/components/sections/contact/ContactAnchorDetails";
+import NightNestProductGrid from "@/components/sections/product/NightNestProductGrid";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import ModelStage from "@/components/kit/ModelStage";
-import LoaderRingProgress from "@/components/loaders/LoaderRingProgress";
+import MotionSensorNightLight from "@/components/models/MotionSensorNightLight";
 
 export default function HomePage() {
   return (
     <>
-      <ScrollToneBackdrop
-
-      />
+      <ScrollToneBackdrop />
 
       <ModelStage
-        src="https://storage.googleapis.com/webild/default/models/lightbulb/model.661be3361425.glb"
-        scale={1.32}
+        model={<MotionSensorNightLight finish="walnut" />}
+        scale={1.35}
       />
 
-      <LoaderRingProgress
-
-      />
-
+      {/* Hero Section */}
       <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
         <HeroWordmarkDial
-          title="NEST 01"
-          modelPose={{}}
+          title="NIGHT NEST"
+          modelPose={{
+            rx: 15,
+            ry: 45,
+            scale: 1.1,
+          }}
           colorLabel="Finish"
           items={[
-            {
-              name: "Warm Oak"
-            }
+            { name: "Dark Walnut" },
+            { name: "Light Oak" },
           ]}
-          modelLabel="Model"
-          model="NN-01"
-          introDelay={2.6}
+          modelLabel="Best Seller"
+          model="Motion Sensor Light"
+          introDelay={0.2}
           media="model"
-          productImageAlt="Warm oak motion sensor night light softly lit on a table"
+          productImageAlt="Motion Sensor Night Light softly glowing on a wood surface"
         />
       </div>
 
+      {/* 6 Real Products Grid */}
+      <div id="products-grid" data-webild-section="NightNestProductGrid" data-webild-section-id="NightNestProductGrid-1" data-section="products-grid">
+        <NightNestProductGrid />
+      </div>
+
+      {/* Best Seller Specs Ledger */}
       <div id="parts" data-webild-section="ProductPartsLedger" data-webild-section-id="ProductPartsLedger-1" data-section="parts">
         <ProductPartsLedger
           label="SPECS"
-          title="NIGHT"
+          title="LIGHT"
+          script="Best Seller • Motion Sensor Night Light"
           items={[
             {
-              title: "Mount",
-              type: "Magnetic",
-              value: "No Drill"
+              title: "Mounting",
+              type: "Magnetic Base",
+              value: "No Drilling Needed"
             },
             {
-              title: "Body",
-              type: "Material",
-              value: "Solid Oak"
+              title: "Body Finish",
+              type: "Real Wood",
+              value: "Light Oak / Dark Walnut"
             },
             {
               title: "Shade",
-              type: "Diffuser",
-              value: "Frosted"
+              type: "Frosted Glow",
+              value: "Warm 2700K Soft Light"
             },
             {
-              title: "Sensor",
-              type: "Detection",
-              value: "120 Deg"
+              title: "Smart Sensor",
+              type: "PIR Detection",
+              value: "120° / 4m Range"
             },
             {
-              title: "Battery",
-              type: "USB Power",
-              value: "500 mAh"
+              title: "Flashlight Mode",
+              type: "Lift Off Base",
+              value: "Portable Light"
             },
             {
-              title: "Light Mode",
-              type: "Switch",
-              value: "Auto / On"
+              title: "Rechargeable",
+              type: "USB Battery",
+              value: "Up to 60 Days / Charge"
             },
             {
-              title: "Glow Temp",
-              type: "Warm Amber",
-              value: "2700K"
-            },
-            {
-              title: "Pricing",
-              type: "Single Pack",
+              title: "1 Light Pack",
+              type: "Single Unit",
               value: "$19"
+            },
+            {
+              title: "Buy 3 Get 1 Free",
+              type: "4-Pack Bundle",
+              value: "$57 ($14.25/ea)"
             }
           ]}
           model={{
@@ -94,30 +100,32 @@ export default function HomePage() {
             ry: 380,
             scale: 0.75
           }}
-          media="image"
-          productImageSrc="https://storage.googleapis.com/webild/users/user_3NVruAVAHOc9hW4dawLLk9eIeUO/uploaded-1797344062895-7vjnl73u.jpg"
-          productImageAlt="NIGHT"
+          media="model"
+          productImageSrc="https://nightnest-2837.myshopify.com/cdn/shop/t/15/assets/nn-models--night-light-walnut.webp"
+          productImageAlt="Motion Sensor Night Light"
         />
       </div>
 
+      {/* Buy 3 Get 1 Free Bundle Pricing */}
       <div id="pricing" data-webild-section="PricingAxisColumns" data-webild-section-id="PricingAxisColumns-1" data-section="pricing">
         <PricingAxisColumns
           counter="Special Offer"
-          title="Bundle Deals"
-          description="Pick your lights and save. Add three items to get your fourth product completely free."
+          title="Buy 3, Get 1 FREE"
+          description="Mix and match any 4 NightNest products. The lowest-priced item is automatically free at checkout, plus free US shipping."
           items={[
             {
-              name: "Single Light",
+              name: "1 Light Pack",
               price: "$19",
               description: "Perfect intro to cozy warm light.",
               features: [
-                "Magnetic mount",
-                "USB rechargeable",
+                "1x Motion Sensor Night Light",
+                "Magnetic wall dock",
+                "USB charging cable",
                 "Free US shipping"
               ],
               button: {
-                text: "Add to bundle",
-                href: "#parts"
+                text: "Add to cart ($19)",
+                href: "#products-grid"
               }
             },
             {
@@ -125,27 +133,29 @@ export default function HomePage() {
               price: "$34",
               description: "Cozy ambient light for two rooms.",
               features: [
-                "Two night lights",
-                "Save $14 total",
+                "2x Motion Sensor Night Lights",
+                "Save $4 instantly",
+                "Magnetic mounts included",
                 "Free US shipping"
               ],
               button: {
-                text: "Add to bundle",
-                href: "#parts"
+                text: "Add to cart ($34)",
+                href: "#products-grid"
               }
             },
             {
-              name: "4-Pack Bundle",
+              name: "Buy 3 Get 1 FREE (4-Pack)",
               price: "$57",
-              description: "Buy 3 items and get 1 free.",
+              description: "Our most popular cozy bundle deal.",
               features: [
-                "Four night lights",
-                "4th light free",
+                "4x Motion Sensor Night Lights",
+                "4th light 100% FREE",
+                "Save $19 total",
                 "Free US shipping"
               ],
               button: {
-                text: "Unlock Gift",
-                href: "#parts"
+                text: "Unlock Free Light ($57)",
+                href: "#products-grid"
               }
             }
           ]}
@@ -162,11 +172,13 @@ export default function HomePage() {
         />
       </div>
 
+      {/* Gallery Feature */}
       <div id="profile" data-webild-section="GallerySinglePart" data-webild-section-id="GallerySinglePart-1" data-section="profile">
         <GallerySinglePart
           counter="01 / 04"
-          title="Frosted Glow"
-          description="Solid natural wood dock with a magnetic mount and soft diffused warm light for cozy evening spaces."
+          title="Frosted Warm Glow"
+          script="Cozy NightNest Ambience"
+          description="Natural wood dock with a magnetic mount and soft diffused warm light for cozy evening spaces."
           model={{
             ry: 360,
             rz: -90,
@@ -180,34 +192,35 @@ export default function HomePage() {
               y: -0.3
             }
           }}
-          media="image"
-          productImageSrc="https://img.b2bpic.net/free-photo/decorative-heart-stack-books-with-bokeh-concept-valentine-s-day-home-comfort_169016-9933.jpg"
-          productImageAlt="Decorative heart and a stack of books with bokeh. The concept of Valentine's day and home comfort."
+          media="model"
+          productImageSrc="https://nightnest-2837.myshopify.com/cdn/shop/t/15/assets/nn-real--corridor.jpg"
+          productImageAlt="NightNest light in hallway"
         />
       </div>
 
+      {/* Customer Reviews */}
       <div id="testimonials" data-webild-section="TestimonialAxisCounter" data-webild-section-id="TestimonialAxisCounter-1" data-section="testimonials">
         <TestimonialAxisCounter
           items={[
             {
-              quote: "The motion sensor light is perfect for my dark hallway at night.",
+              quote: "The motion sensor light is perfect for my dark hallway at night. Soft warm light that turns on automatically.",
               name: "Grace Morales",
-              role: "Homeowner"
+              role: "Verified Buyer"
             },
             {
-              quote: "The magnetic base mount is super strong and holds firmly anywhere.",
+              quote: "The magnetic wall spotlight is super easy to install, no drilling required. Remote control dimming is fantastic.",
               name: "Andre Fletcher",
-              role: "Tech enthusiast"
+              role: "Verified Buyer"
             },
             {
-              quote: "The SnapSip glass is the coolest gadget. Keeps wine cold for hours.",
+              quote: "The SnapSip magnetic wine glass is the coolest gift. Keeps wine cold for hours and the stem detaches easily.",
               name: "Hannah Sullivan",
-              role: "Wine lover"
+              role: "Verified Buyer"
             },
             {
-              quote: "My kids sleep so much better with the soft warm glow in their room.",
+              quote: "WarmPod hand warmers are essential for cold winter walks. Love that it splits into two separate warmers!",
               name: "Callum Hughes",
-              role: "Parent"
+              role: "Verified Buyer"
             }
           ]}
           model={{
@@ -219,29 +232,30 @@ export default function HomePage() {
               radius: 9
             }
           }}
-          media="image"
+          media="model"
         />
       </div>
 
+      {/* FAQs */}
       <div id="faq" data-webild-section="FaqTrackedRows" data-webild-section-id="FaqTrackedRows-1" data-section="faq">
         <FaqTrackedRows
           title="NightNest FAQ"
           items={[
             {
-              question: "Does it require drilling?",
-              answer: "No, it is magnetic. Every light includes a sleek mount with damage-free adhesive tape. Stick the base to any smooth wall and the light tube snaps right on."
+              question: "Does it require drilling or tools?",
+              answer: "No, every NightNest light includes a sleek magnetic mount with damage-free adhesive tape. Stick the base to any smooth wall and the light tube snaps right on."
             },
             {
-              question: "How do I charge the light?",
-              answer: "They feature a USB-C rechargeable battery. Simply lift the light tube off its magnetic base and plug it in. A single charge lasts up to 60 days in motion mode."
+              question: "How do I charge the Motion Sensor Night Light?",
+              answer: "They feature a USB rechargeable battery. Simply lift the light tube off its magnetic dock and plug it in. A single charge lasts up to 60 days in motion mode."
             },
             {
-              question: "What is your return policy?",
-              answer: "We offer a 30-day money-back guarantee. If you are not completely in love with your cozy lights, return them within 30 days for a full refund."
+              question: "How does the Buy 3 Get 1 Free offer work?",
+              answer: "Simply add any 4 products across our store to your bundle. The 4th lowest-priced item automatically becomes FREE at checkout, and your order receives free US shipping."
             },
             {
-              question: "How does Buy 3 Get 1 Free work?",
-              answer: "Simply select any 4 products across our shop. Your 4th item automatically becomes free at checkout, and your order qualifies for free US shipping."
+              question: "What is your return policy & guarantee?",
+              answer: "We offer a 30-day money-back guarantee. If you are not completely in love with your NightNest products, return them within 30 days for a full refund."
             }
           ]}
           model={{
@@ -254,10 +268,11 @@ export default function HomePage() {
               scale: 0.95
             }
           }}
-          media="image"
+          media="model"
         />
       </div>
 
+      {/* Contact & Support */}
       <div id="contact" data-webild-section="ContactAnchorDetails" data-webild-section-id="ContactAnchorDetails-1" data-section="contact">
         <ContactAnchorDetails
           title="Get in Touch"
@@ -267,15 +282,15 @@ export default function HomePage() {
             radius: 6,
             scale: 0.77
           }}
-          media="image"
+          media="model"
           details={[
             {
-              label: "Support",
+              label: "Email Support",
               value: "support@nightnest.com",
               href: "mailto:support@nightnest.com"
             },
             {
-              label: "Call Us",
+              label: "Phone",
               value: "+1 (800) 482-9381",
               href: "tel:+18004829381"
             },
@@ -285,14 +300,14 @@ export default function HomePage() {
             },
             {
               label: "Guarantee",
-              value: "30-day money-back guarantee"
+              value: "30-Day Money-Back Guarantee"
             }
           ]}
           nameLabel="Your Name"
           emailLabel="Your Email"
           messageLabel="How can we help?"
           submitText="Send Message"
-          successText="Thank you. Our nest team will reply within 24 hours."
+          successText="Thank you. Our NightNest team will reply within 24 hours."
           sendingText="Sending..."
           errorText="Could not send. Please try again."
         />

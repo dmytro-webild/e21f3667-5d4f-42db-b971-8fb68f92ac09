@@ -12,33 +12,53 @@ type NavbarHairlineRingProps = {
 
 const EASE = [0.19, 1, 0.22, 1] as const;
 
-const NavbarHairlineRing = ({ brand = "FS 60P", logoSrc, button = { text: "Reserve", href: "#contact" } }: NavbarHairlineRingProps) => {
+export default function NavbarHairlineRing({
+  button = { text: "Shop the glow", href: "#pricing" },
+}: NavbarHairlineRingProps) {
   const reduce = useReducedMotion();
 
   return (
-    <motion.nav
-      aria-label="Main"
+    <motion.div
       initial={reduce ? false : { opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}
-      className="fixed inset-x-0 top-0 z-50 text-white mix-blend-difference"
+      transition={{ duration: 1, ease: EASE, delay: 0.1 }}
+      className="fixed inset-x-0 top-0 z-50 flex flex-col"
     >
-      <div className="mx-auto flex h-[4.5rem] w-[var(--container)] items-center justify-between gap-[clamp(1rem,2vw,2rem)] lg:h-[5.5rem]">
-        <a href="#" className="flex min-w-0 shrink items-center">
-          {logoSrc ? (
-            <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.25rem] w-auto max-w-[8rem] object-contain" />
-          ) : (
-            <p className="truncate text-[length:var(--text-small)] font-light uppercase leading-none tracking-[0.18em] [font-family:var(--font-heading)] pb-[0.2em] -mb-[0.2em]">{brand}</p>
-          )}
-        </a>
-        {button && (
-          <a href={button.href} className="btn-link shrink-0 !text-current">
-            <p className="btn-label">{button.text}</p>
-          </a>
-        )}
+      {/* Top Banner */}
+      <div className="bg-primary text-primary-foreground text-center text-xs font-semibold py-1.5 px-[var(--gutter)] tracking-wide shadow-sm flex items-center justify-center gap-2">
+        <span className="inline-block size-1.5 rounded-full bg-primary-foreground animate-pulse" />
+        <span>Buy 3, Get 1 FREE on everything + Free US Shipping</span>
       </div>
-    </motion.nav>
-  );
-};
 
-export default NavbarHairlineRing;
+      {/* Main Navbar */}
+      <nav aria-label="Main" className="bg-background/80 backdrop-blur-md border-b border-border text-foreground">
+        <div className="mx-auto flex h-16 w-[var(--container)] items-center justify-between gap-4">
+          <a href="#" className="flex items-center gap-2.5 group">
+            <svg className="size-6 text-accent group-hover:rotate-12 transition-transform duration-300" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2A9.91 9.91 0 0 0 9 2.46A10 10 0 0 1 9 21.54A10 10 0 1 0 12 2Z" />
+              <path d="M19 4L19.5 6L21.5 6.5L19.5 7L19 9L18.5 7L16.5 6.5L18.5 6Z" fill="currentColor" className="text-accent/70" />
+            </svg>
+            <span className="text-xl font-bold tracking-tight [font-family:var(--font-heading)]">
+              <span className="text-foreground">Night</span>
+              <span className="text-accent">Nest</span>
+            </span>
+          </a>
+
+          <div className="hidden md:flex items-center gap-6 text-sm font-medium text-foreground/80">
+            <a href="#parts" className="hover:text-accent transition-colors">Our Lights</a>
+            <a href="#pricing" className="hover:text-accent transition-colors">Buy 3 Get 1 Free</a>
+            <a href="#profile" className="hover:text-accent transition-colors">Gallery</a>
+            <a href="#testimonials" className="hover:text-accent transition-colors">Reviews</a>
+            <a href="#faq" className="hover:text-accent transition-colors">FAQ</a>
+          </div>
+
+          {button && (
+            <a href={button.href} className="btn-primary">
+              <span className="btn-label">{button.text}</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    </motion.div>
+  );
+}
