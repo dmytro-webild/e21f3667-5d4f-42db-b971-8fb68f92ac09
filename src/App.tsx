@@ -198,6 +198,7 @@ function useExternalLinksNewTab() {
       try {
         const url = new URL(anchor.href, window.location.href)
         if (url.origin !== window.location.origin) {
+          if (anchor.getAttribute('target') === '_self') return
           anchor.target = '_blank'
           anchor.rel = 'noopener noreferrer'
         }

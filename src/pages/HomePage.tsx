@@ -1,6 +1,7 @@
 import HeroWordmarkDial from "@/components/sections/hero/HeroWordmarkDial";
 import ProductPartsLedger from "@/components/sections/product/ProductPartsLedger";
 import PricingAxisColumns from "@/components/sections/pricing/PricingAxisColumns";
+import BuyThreeGetOneBundleBuilder from "@/components/sections/bundle/BuyThreeGetOneBundleBuilder";
 import GallerySinglePart from "@/components/sections/gallery/GallerySinglePart";
 import TestimonialAxisCounter from "@/components/sections/testimonial/TestimonialAxisCounter";
 import FaqTrackedRows from "@/components/sections/faq/FaqTrackedRows";
@@ -9,6 +10,7 @@ import NightNestProductGrid from "@/components/sections/product/NightNestProduct
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import ModelStage from "@/components/kit/ModelStage";
 import MotionSensorNightLight from "@/components/models/MotionSensorNightLight";
+import { getShopifyCheckoutUrl } from "@/utils/shopify";
 
 export default function HomePage() {
   return (
@@ -45,6 +47,11 @@ export default function HomePage() {
       {/* 6 Real Products Grid */}
       <div id="products-grid" data-webild-section="NightNestProductGrid" data-webild-section-id="NightNestProductGrid-1" data-section="products-grid">
         <NightNestProductGrid />
+      </div>
+
+      {/* Buy 3 Get 1 Free Bundle Builder Section */}
+      <div id="bundle-builder" data-webild-section="BuyThreeGetOneBundleBuilder" data-webild-section-id="BuyThreeGetOneBundleBuilder-1" data-section="bundle-builder">
+        <BuyThreeGetOneBundleBuilder />
       </div>
 
       {/* Best Seller Specs Ledger */}
@@ -106,12 +113,12 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Buy 3 Get 1 Free Bundle Pricing */}
+      {/* Best Seller Pack Offers */}
       <div id="pricing" data-webild-section="PricingAxisColumns" data-webild-section-id="PricingAxisColumns-1" data-section="pricing">
         <PricingAxisColumns
-          counter="Special Offer"
-          title="Buy 3, Get 1 FREE"
-          description="Mix and match any 4 NightNest products. The lowest-priced item is automatically free at checkout, plus free US shipping."
+          counter="Special Offers"
+          title="Best Seller Packs"
+          description="Mix and match any NightNest products. The lowest-priced item is automatically free at checkout, plus free US shipping."
           items={[
             {
               name: "1 Light Pack",
@@ -125,7 +132,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Add to cart ($19)",
-                href: "#products-grid"
+                href: getShopifyCheckoutUrl("68469503820020", 1)
               }
             },
             {
@@ -140,7 +147,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Add to cart ($34)",
-                href: "#products-grid"
+                href: getShopifyCheckoutUrl("", 1)
               }
             },
             {
@@ -155,7 +162,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Unlock Free Light ($57)",
-                href: "#products-grid"
+                href: getShopifyCheckoutUrl("68469503918324", 1)
               }
             }
           ]}
